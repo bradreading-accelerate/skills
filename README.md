@@ -11,6 +11,7 @@ Skills for the Zac agent, organised by type.
 | `frontend/` | Frontend design and development skills |
 | `infrastructure/` | Azure infrastructure and DevOps skills |
 | `platform/` | Power Platform, D365, and Microsoft 365 skills |
+| `project-management/` | Project management, delivery, and PMO skills |
 
 ## Usage
 
