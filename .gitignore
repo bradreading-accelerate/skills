@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Claude / IDE local config
+.claude/
+.claude-plugin/
+
+# Build / output / scratch
+test-output/
+*workspace*/
+extracted/
+
+# Local artefacts that shouldn't be tracked
+*.xlsx
+*.pptx
+*.docx
+*.skill
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
