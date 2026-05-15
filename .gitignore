@@ -16,6 +16,10 @@ extracted/
 *.docx
 *.skill
 
+# Exception: skills' assets/ folders may legitimately contain binary templates
+!**/assets/
+!**/assets/**
+
 # OS / editor noise
 .DS_Store
 Thumbs.db
