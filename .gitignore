@@ -1,6 +1,11 @@
 # Dependencies
 node_modules/
 
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
 # Claude / IDE local config
 .claude/
 .claude-plugin/
