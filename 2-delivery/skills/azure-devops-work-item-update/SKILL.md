@@ -4,8 +4,11 @@ description: >
   Update Azure DevOps work items — change state, add discussion comments, assign,
   or bulk close. Handles the Task-vs-Story state-rule difference (Closed vs
   Resolved), uses the `az boards work-item update` CLI, and writes natural-sounding
-  comments (no AI-tells). Use when closing/resolving tickets after work, adding
-  progress comments, or bulk updating multiple related items.
+  comments (no AI-tells). Also has a "resolution-note mode" that posts a structured
+  four-section comment after a fix has shipped, written in plain English for a
+  non-technical UAT reviewer. Use when closing/resolving tickets after work,
+  adding progress comments, posting resolution notes, or bulk updating multiple
+  related items.
 ---
 
 # Azure DevOps Ticket Updater
@@ -83,6 +86,77 @@ Comments should sound human and natural. Avoid:
 
 Good: "Done. All 41 sites loaded with capacity and usage data. Cross-checked against source."
 Bad: "This task has been completed — all 41 sites have been successfully loaded with their respective facility capacity and usage data into the platform."
+
+## Resolution-Note Mode
+
+Use this mode when a fix has been committed and a work item needs a clear plain-English note for a non-technical UAT reviewer — they need to know what changed and what to test, not implementation detail.
+
+### When to use
+
+- The user says "add a resolution note to #1234", "comment with the fix details", or "post resolution notes to the items we just actioned".
+- A fix has just been pushed and the linked work item(s) need to communicate the change to UAT.
+
+Do NOT use this mode for routine status updates ("moved to Active") or for filing new bugs — those are different shapes.
+
+### The four-section template
+
+For each target work item, post **one** comment in this exact shape (markdown renders as HTML on the ADO side):
+
+> **Resolution notes**
+>
+> **What was happening:** [plain-English description of the bug as the user experienced it — no jargon, no file paths]
+>
+> **What we changed:** [plain-English description of the fix from the user's point of view]
+>
+> **What to test:** [2–3 specific clickable actions a UAT reviewer should try]
+>
+> **Commit:** `<sha>` on `<branch>`
+
+The four section labels are fixed. Don't rename or reorder them — consistency across items is the point.
+
+### Plain-English filter
+
+The comment must not mention:
+
+- File paths, function names, GUIDs, technical class names
+- Framework error codes ("React error #310", "useCallback", "HTTP 412")
+- Internal terminology like "OData", "service principal", "Dataverse plugin" — say "the database" or "the system"
+
+The "What to test" section must be **clickable actions** in the running app, not technical assertions.
+
+### Procedure for resolution-note mode
+
+1. **Gather inputs.** Work item IDs, commit SHA(s), and branch. Read `git log --oneline -10` if commits weren't given. Don't guess work item IDs.
+
+2. **Check for existing resolution notes.** Before posting, list each target's comments. If one already starts with "Resolution notes" or cites the same commit SHA, do not duplicate — report it and move on.
+
+3. **Draft each comment from source material.** Read the work item's title and description for the bug context; read the commit message and diff for what changed. Convert both into the plain-English filter above. Use the exact four-section template.
+
+4. **Post.** Add the comments. Posting a resolution note does NOT change state — leave State, Tags, and Assigned-To alone unless the user explicitly asks for a state change.
+
+5. **Report back.** A short table:
+
+   | # | Title | Comment posted | Comment ID |
+   |---|-------|----------------|------------|
+
+### Things to watch for
+
+- **Closed work items.** Sometimes a resolution note is wanted on an already-Closed item for audit trail. That's fine — post it, but flag it in the report.
+- **Umbrella stories** that aggregate other items usually shouldn't get individual resolution notes. Skip them and flag.
+- **Items not actioned by the cited commit.** If the diff doesn't actually fix the item, push back — don't post a misleading note.
+
+### Example
+
+> User: "Add resolution notes to #1290, #1301, #1628. Fixes are in commits 1b0e69 and d5c859 on `feature/uat-fixes`."
+
+You then:
+
+1. Read each work item title to confirm scope.
+2. Map each item to the commit that fixed it.
+3. Check existing comments to avoid duplicates.
+4. Draft four-section comments per item in plain English.
+5. Post them via `az boards work-item update --discussion` (or your preferred API path).
+6. Report back with the table.
 
 ## Encoding Workaround
 
