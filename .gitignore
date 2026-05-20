@@ -25,6 +25,21 @@ extracted/
 !**/assets/
 !**/assets/**
 
+# Personal skills (kept locally only, not part of the org skills repo)
+Personal/
+
+# Secrets — never commit
+.env
+.env.local
+*.pem
+*.key
+# Keep .env.example templates
+!.env.example
+
+# Abandoned dev folders (confirmed not in use)
+accelerate-d365-opportunity-dev/
+accelerate-d365-opportunity-dev-app/
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

@@ -1,0 +1,73 @@
+{
+  "pack": "delivery",
+  "version": "0.1.0",
+  "description": "Skills copied into the project workspace by accelerate-win-stage once an opportunity is won. Sales pack is archived at the same time.",
+  "skills": [
+    {
+      "name": "accelerate-d365-create-order",
+      "source": "C:/Dev/skills/2-delivery/skills/d365-create-order",
+      "purpose": "Create Contract/Order record in D365 from the signed SOW + opportunity data.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-d365-price-list",
+      "source": "C:/Dev/skills/2-delivery/skills/d365-price-list",
+      "purpose": "Create or attach a price list to the order.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-d365-create-po",
+      "source": "C:/Dev/skills/2-delivery/skills/d365-create-po",
+      "purpose": "Create the Purchase Order record in D365.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-d365-create-project",
+      "source": "C:/Dev/skills/2-delivery/skills/d365-create-project",
+      "purpose": "Create the project record in D365 (CRM-side).",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-go-create-project",
+      "source": "C:/Dev/skills/2-delivery/skills/go-create-project",
+      "purpose": "Create the project in GO via direct DB write — for project tracking and timesheeting.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-go-timesheet-notify",
+      "source": "C:/Dev/skills/2-delivery/skills/go-timesheet-notify",
+      "purpose": "Notify project team members that their GO timesheet allocation is live.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-teams-project-provision",
+      "source": "C:/Dev/skills/2-delivery/skills/teams-project-provision",
+      "purpose": "Create the project Teams channel via Graph API + copy executed SOW and reference docs.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-opportunity-close-won",
+      "source": "C:/Dev/skills/1-sales-marketing/opportunity-lifecycle/accelerate-opportunity-close-won",
+      "purpose": "Set D365 opportunity to Won; finalise the sales workspace and link the project workspace.",
+      "status": "scaffold"
+    },
+    {
+      "name": "design-document",
+      "source": "C:/Dev/skills/2-delivery/skills/design-document",
+      "purpose": "Produce the solution design document for kickoff.",
+      "status": "implemented"
+    },
+    {
+      "name": "azure-devops-sprint-report",
+      "source": "C:/Dev/skills/2-delivery/skills/azure-devops-sprint-report",
+      "purpose": "Generate sprint status reports from Azure DevOps.",
+      "status": "implemented"
+    },
+    {
+      "name": "azure-devops-work-item-update",
+      "source": "C:/Dev/skills/2-delivery/skills/azure-devops-work-item-update",
+      "purpose": "Update Azure DevOps work items.",
+      "status": "implemented"
+    }
+  ]
+}
