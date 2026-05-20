@@ -1,0 +1,6 @@
+# Local working copy populated with real deep-dive data (names, pay/role changes,
+# candid performance notes). Stays on the author's machine - never publish.
+assets/content.example.json
+
+# Any quarter's working content file you copy from the template
+assets/content.*.local.json
