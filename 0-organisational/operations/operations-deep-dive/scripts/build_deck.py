@@ -23,9 +23,25 @@ from pptx.oxml.ns import qn
 from lxml import etree
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_TEMPLATE = os.path.normpath(os.path.join(
-    SCRIPT_DIR, "..", "..", "..",
-    "1-sales-marketing", "presentations", "accelerate-slides", "assets", "template.pptx"))
+
+
+def _find_template():
+    """Locate the Accelerate 2026 deck template by walking up to the skills repo
+    root, so this works regardless of how deeply this skill folder is nested."""
+    rel = os.path.join("1-sales-marketing", "presentations",
+                       "accelerate-slides", "assets", "template.pptx")
+    d = SCRIPT_DIR
+    while True:
+        cand = os.path.join(d, rel)
+        if os.path.exists(cand):
+            return cand
+        parent = os.path.dirname(d)
+        if parent == d:
+            return os.path.join(SCRIPT_DIR, rel)  # last-resort guess
+        d = parent
+
+
+DEFAULT_TEMPLATE = _find_template()
 
 # template slide indices (clean, text-only examples) and layout indices
 SRC_COVER = 2          # 'Cover - no photo'
