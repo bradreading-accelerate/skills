@@ -1,0 +1,91 @@
+{
+  "pack": "sales",
+  "version": "0.1.0",
+  "description": "Skills copied into a new opportunity workspace by accelerate-opportunity-bootstrap. Active from qualification through signed SOW.",
+  "skills": [
+    {
+      "name": "accelerate-opportunity-qualification",
+      "source": "C:/Dev/skills/1-sales-marketing/qualification/accelerate-opportunity-qualification",
+      "purpose": "Go/No-Go qualification against rubric (fit, budget, timing, authority, urgency).",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-d365-opportunity",
+      "source": "C:/Dev/skills/accelerate-d365-opportunity",
+      "purpose": "Create/update the D365 opportunity record with SPICED + AT Sales Process stages.",
+      "status": "implemented"
+    },
+    {
+      "name": "accelerate-company-research",
+      "source": "C:/Dev/skills/1-sales-marketing/research/accelerate-company-research",
+      "purpose": "Full client dossier — web, news, LinkedIn, ASIC/ABN, stakeholders. Output: Word doc + Teams summary card.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-discovery-notes-ingest",
+      "source": "C:/Dev/skills/1-sales-marketing/discovery/accelerate-discovery-notes-ingest",
+      "purpose": "Ingest Teams meeting transcript (or manual paste fallback); push structured notes to the Opportunity.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-quote",
+      "source": "C:/Dev/skills/1-sales-marketing/quoting/accelerate-quote",
+      "purpose": "One-page branded Word quote (T&M or Fixed Price).",
+      "status": "implemented"
+    },
+    {
+      "name": "accelerate-proposal-ppt",
+      "source": "C:/Dev/skills/1-sales-marketing/proposals/accelerate-proposal-ppt",
+      "purpose": "Multi-agent-reviewed Accelerate-branded proposal deck.",
+      "status": "implemented"
+    },
+    {
+      "name": "accelerate-proposal-qa-review",
+      "source": "C:/Dev/skills/1-sales-marketing/proposals/accelerate-proposal-qa-review",
+      "purpose": "Automated QA pass against rubric (pricing sanity, scope alignment, brand, anti-AI writing).",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-sow-commercial",
+      "source": "C:/Dev/skills/1-sales-marketing/sow/accelerate-sow-commercial",
+      "purpose": "Fill the internal Word SOW template from D365 opportunity data (commercial clients).",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-sow-government",
+      "source": "C:/Dev/skills/1-sales-marketing/sow/accelerate-sow-government",
+      "purpose": "Fill-out assistant + clause-flag report for client-supplied government contracts.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-sow-internal-review",
+      "source": "C:/Dev/skills/1-sales-marketing/sow/accelerate-sow-internal-review",
+      "purpose": "Pre-signature review of client-bound SOWs. Mirrors contractor-agreement-review pattern.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-sow-docusign-send",
+      "source": "C:/Dev/skills/1-sales-marketing/sow/accelerate-sow-docusign-send",
+      "purpose": "Route SOW to client + James via DocuSign for signature. Mirrors contract-docusign-send pattern.",
+      "status": "scaffold"
+    },
+    {
+      "name": "accelerate-opportunity-close-lost",
+      "source": "C:/Dev/skills/1-sales-marketing/opportunity-lifecycle/accelerate-opportunity-close-lost",
+      "purpose": "Set D365 opportunity to Lost with structured reason; archive the opportunity workspace.",
+      "status": "scaffold"
+    },
+    {
+      "name": "anti-ai-writing",
+      "source": "C:/Dev/skills/0-organisational/writing/anti-ai-writing",
+      "purpose": "De-slop / humanise content. Used as a sub-step inside proposal QA review.",
+      "status": "implemented"
+    },
+    {
+      "name": "word-doc",
+      "source": "C:/Dev/skills/0-organisational/writing/word-doc",
+      "purpose": "Generate branded Word documents using a style-donor template.",
+      "status": "implemented"
+    }
+  ]
+}
